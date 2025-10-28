@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Polling Booth Information</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+      background-color: #f5f6fa;
+    }
+
+    /* Left panel styling */
+    .left {
+      width: 35%;
+      background: #ffffff;
+      padding: 40px;
+      box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .left h1 {
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      color: #2f3640;
+    }
+
+    .address {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: #353b48;
+      white-space: pre-line;
+    }
+
+    /* Right panel styling (polling machine image) */
+    .right {
+      flex: 1;
+      background-color: #dfe6e9;
+      background-image: url('polling_machine.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+      .left {
+        width: 100%;
+        box-shadow: none;
+        text-align: center;
+        padding: 20px;
+      }
+      .right {
+        height: 50vh;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="left">
+    <h1>Polling Booth Address</h1>
+    <div id="address" class="address">
+      📍 Loading address details...
+    </div>
+  </div>
+
+  <div class="right"></div>
+
+  <script>
+    // Read ?address= from the URL
+    const params = new URLSearchParams(window.location.search);
+    const addressFromURL = params.get("address");
+    const addressBox = document.getElementById("address");
+
+    if (addressFromURL) {
+      addressBox.textContent = decodeURIComponent(addressFromURL);
+    } else {
+      addressBox.textContent = "⚠️ No address provided. Please scan a valid QR code.";
+    }
+  </script>
+</body>
+</html>
